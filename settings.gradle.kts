@@ -16,5 +16,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TrueColorCamera"
+rootProject.name = "CamWiz"
 include(":app")

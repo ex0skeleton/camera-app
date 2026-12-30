@@ -3,17 +3,66 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Soft translucent drop shadow under camera body for cartoonish depth -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#F4F4F6"
-        android:strokeWidth="4.5"
-        android:pathData="M54,28A26,26 0,1 1,53.99 28Z" />
+        android:fillColor="#30321240"
+        android:pathData="M34,42 L74,42 Q84,42 84,52 L84,71 Q84,81 74,81 L34,81 Q24,81 24,71 L24,52 Q24,42 34,42 Z" />
+
+    <!-- Cute chunky rounded shutter button on top-left -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#F4F4F6"
-        android:strokeWidth="2.5"
-        android:pathData="M54,39A15,15 0,1 1,53.99 39Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,34 L41,34 Q43.5,34 43.5,36.5 L43.5,39 L31.5,39 L31.5,36.5 Q31.5,34 34,34 Z" />
+
+    <!-- Cute rounded top viewfinder hump -->
     <path
-        android:fillColor="#D71921"
-        android:pathData="M54,49A5,5 0,1 1,53.99 49Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,30 L63,30 Q67,30 69,34 L71,39 L37,39 L39,34 Q41,30 45,30 Z" />
+
+    <!-- Chunky cartoonish white camera body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,37 L74,37 Q84,37 84,47 L84,68 Q84,78 74,78 L34,78 Q24,78 24,68 L24,47 Q24,37 34,37 Z" />
+
+    <!-- Playful outer lens ring recess (soft plum) -->
+    <path
+        android:fillColor="#8B3A7D"
+        android:pathData="M54,42 A15.5,15.5 0,1 1,53.99 42 Z" />
+
+    <!-- Crisp white inner lens ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,45.5 A12,12 0,1 1,53.99 45.5 Z" />
+
+    <!-- Deep soothing plum-violet lens glass -->
+    <path
+        android:fillColor="#5B2E78"
+        android:pathData="M54,48 A9.5,9.5 0,1 1,53.99 48 Z" />
+
+    <!-- Playful cartoon lens glossy highlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50.2,52.2 A3.2,3.2 0,1 1,50.19 52.2 Z" />
+    <path
+        android:fillColor="#BFFFFFFF"
+        android:pathData="M58.4,60.6 A1.6,1.6 0,1 1,58.39 60.6 Z" />
+
+    <!-- Cute round flash dot on upper-right -->
+    <path
+        android:fillColor="#D85B73"
+        android:pathData="M73,44.2 A3.2,3.2 0,1 1,72.99 44.2 Z" />
+
+    <!-- Tiny subtle white glint inside flash -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72.1,45.6 A1.1,1.1 0,1 1,72.09 45.6 Z" />
+
+    <!-- Little 4-point "Wiz" sparkle above camera right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,24 L79.3,27.7 L83,29 L79.3,30.3 L78,34 L76.7,30.3 L73,29 L76.7,27.7 Z" />
+    <path
+        android:fillColor="#D9FFFFFF"
+        android:pathData="M29,26 L29.8,28.2 L32,29 L29.8,29.8 L29,32 L28.2,29.8 L26,29 L28.2,28.2 Z" />
+
 </vector>

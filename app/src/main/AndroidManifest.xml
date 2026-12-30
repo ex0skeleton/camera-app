@@ -8,13 +8,13 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application
-        android:name=".ProbeApp"
+        android:name=".CamWizApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.TrueColorProbe">
+        android:theme="@style/Theme.CamWiz">
 
         <activity
             android:name=".MainActivity"

@@ -1,4 +1,4 @@
-package com.truecolor.probe
+package com.camwiz.probe
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -52,12 +52,12 @@ object ReportExporter {
     }
 
     fun shareJson(context: Context, jsonContent: String) {
-        val fileName = "Nothing3a_CameraProbe_${timestamp()}.json"
+        val fileName = "CamWiz_CameraProbe_${timestamp()}.json"
         val uri = writeCacheFileForShare(context, fileName, jsonContent)
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "application/json"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "TrueColor Camera2 Probe Report ($fileName)")
+            putExtra(Intent.EXTRA_SUBJECT, "CamWiz Probe Report ($fileName)")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, "Share Probe Report"))

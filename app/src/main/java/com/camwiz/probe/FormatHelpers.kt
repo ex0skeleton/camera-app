@@ -1,4 +1,4 @@
-package com.truecolor.probe
+package com.camwiz.probe
 
 import android.graphics.ImageFormat
 import android.graphics.Rect

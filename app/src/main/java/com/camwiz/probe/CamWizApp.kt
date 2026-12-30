@@ -1,4 +1,4 @@
-package com.truecolor.probe
+package com.camwiz.probe
 
 import android.app.Application
 import android.os.Build
@@ -9,7 +9,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class ProbeApp : Application() {
+class CamWizApp : Application() {
     override fun onCreate() {
         super.onCreate()
         val prevHandler = Thread.getDefaultUncaughtExceptionHandler()
@@ -20,7 +20,7 @@ class ProbeApp : Application() {
                 throwable.printStackTrace(PrintWriter(sw))
                 val ts = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS Z", Locale.US).format(Date())
                 val content = buildString {
-                    appendLine("=== CRASH REPORT ($ts) ===")
+                    appendLine("=== CAMWIZ CRASH REPORT ($ts) ===")
                     appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE})")
                     appendLine("Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
                     appendLine("Thread: ${thread.name}")

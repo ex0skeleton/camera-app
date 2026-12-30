@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.truecolor.probe"
+    namespace = "com.camwiz.probe"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.truecolor.probe"
+        applicationId = "com.camwiz.probe"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-probe"
+        versionCode = 2
+        versionName = "0.1.1-probe"
     }
 
     buildTypes {
@@ -57,9 +57,9 @@ afterEvaluate {
     publishing {
         publications {
             create<MavenPublication>("releaseApk") {
-                groupId = "com.truecolor"
-                artifactId = "truecolor-probe"
-                version = System.getenv("PUBLISH_VERSION") ?: android.defaultConfig.versionName ?: "0.1.0-probe"
+                groupId = "com.camwiz"
+                artifactId = "camwiz-probe"
+                version = System.getenv("PUBLISH_VERSION") ?: android.defaultConfig.versionName ?: "0.1.1-probe"
 
                 artifact(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk")) {
                     builtBy(tasks.named("assembleDebug"))
@@ -67,7 +67,7 @@ afterEvaluate {
                 }
 
                 pom {
-                    name.set("TrueColor Probe APK")
+                    name.set("CamWiz Probe APK")
                     description.set("Phase 0 Camera2 hardware capability probe APK for Nothing Phone (3a).")
                     url.set("https://github.com/ex0skeleton/camera-app")
                 }
@@ -85,4 +85,3 @@ afterEvaluate {
         }
     }
 }
-

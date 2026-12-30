@@ -1,4 +1,4 @@
-package com.truecolor.probe
+package com.camwiz.probe
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -66,7 +66,7 @@ data class ProbeOutput(
     val errorCount: Int
 )
 
-class CameraProbeEngine(
+class CamWizProbeEngine(
     private val context: Context,
     private val onLog: (String) -> Unit
 ) {
@@ -110,7 +110,7 @@ class CameraProbeEngine(
         root.put("appVersion", BuildConfig.VERSION_NAME)
         root.put("timestampIso", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX", Locale.US).format(Date()))
 
-        log("Starting TrueColor Phase 0 Camera2 Probe...")
+        log("Starting CamWiz Phase 0 Camera2 Probe...")
         log("Device: ${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE})")
 
         // 1. Device, display, thermal, permissions, features, props
@@ -157,7 +157,15 @@ class CameraProbeEngine(
 
         for (id in accessibleIds) {
             log("Inspecting static characteristics for Camera ID=$id ...")
-            val camObj = inspectCameraStatic(id, id in standardIds)
+            val camObj = try {
+                inspectCameraStatic(id, id in standardIds)
+            } catch (t: Throwable) {
+                err("Static inspect failed for ID=$id: ${t.javaClass.simpleName}: ${t.message}")
+                JSONObject()
+                    .put("cameraId", id)
+                    .put("inStandardIdList", id in standardIds)
+                    .put("staticInspectError", t.stackTraceToString().take(2000))
+            }
             camerasArray.put(camObj)
 
             val level = camObj.optString("hardwareLevel", "UNKNOWN")
@@ -176,7 +184,7 @@ class CameraProbeEngine(
 
         // 5. Live open, ISP-bypass, RAW capture & hot-swap tests
         val liveTests = JSONObject()
-        val handlerThread = HandlerThread("TrueColorProbeCam").apply { start() }
+        val handlerThread = HandlerThread("CamWizProbeCam").apply { start() }
         val handler = Handler(handlerThread.looper)
         val executor = Executor { cmd -> handler.post(cmd) }
 
@@ -260,7 +268,7 @@ class CameraProbeEngine(
 
         val txtSummary = buildString {
             appendLine("====================================================")
-            appendLine("  TRUECOLOR CAMERA PROBE — PHASE 0 SUMMARY REPORT")
+            appendLine("  CAMWIZ CAMERA PROBE — PHASE 0 SUMMARY REPORT")
             appendLine("====================================================")
             appendLine("Timestamp: ${root.optString("timestampIso")}")
             appendLine("Device: ${deviceInfo.optString("manufacturer")} ${deviceInfo.optString("model")} (${deviceInfo.optString("device")})")
@@ -467,7 +475,7 @@ class CameraProbeEngine(
         for (id in allAccessible.toList()) {
             try {
                 val chars = cameraManager.getCameraCharacteristics(id)
-                val phys = chars.physicalCameraIds
+                val phys = chars.physicalCameraIds.orEmpty()
                 if (phys.isNotEmpty()) {
                     logicalToPhysical.put(id, JSONArray(phys.sorted()))
                     for (pId in phys) {
@@ -539,7 +547,7 @@ class CameraProbeEngine(
         obj.put("sensorOrientation", chars.get(CameraCharacteristics.SENSOR_ORIENTATION))
         obj.put("timestampSource", FormatHelpers.timestampSourceName(chars.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE)))
         obj.put("capabilities", JSONArray(capNames))
-        obj.put("physicalCameraIds", JSONArray(chars.physicalCameraIds.sorted()))
+        obj.put("physicalCameraIds", JSONArray(chars.physicalCameraIds.orEmpty().sorted()))
 
         // Focal lengths & apertures
         val focals = chars.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)
@@ -683,11 +691,11 @@ class CameraProbeEngine(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             try {
                 val extChars = cameraManager.getCameraExtensionCharacteristics(id)
-                extChars.supportedExtensions.forEach { ext ->
+                extChars.supportedExtensions.orEmpty().forEach { ext ->
                     val extObj = JSONObject()
                     extObj.put("type", FormatHelpers.extensionName(ext))
-                    extObj.put("jpegSizes", JSONArray((extChars.getExtensionSupportedSizes(ext, ImageFormat.JPEG) ?: emptyList()).take(6).map { "${it.width}x${it.height}" }))
-                    extObj.put("yuvSizes", JSONArray((extChars.getExtensionSupportedSizes(ext, ImageFormat.YUV_420_888) ?: emptyList()).take(6).map { "${it.width}x${it.height}" }))
+                    extObj.put("jpegSizes", JSONArray(extChars.getExtensionSupportedSizes(ext, ImageFormat.JPEG).orEmpty().take(6).map { "${it.width}x${it.height}" }))
+                    extObj.put("yuvSizes", JSONArray(extChars.getExtensionSupportedSizes(ext, ImageFormat.YUV_420_888).orEmpty().take(6).map { "${it.width}x${it.height}" }))
                     extObj.put("postviewSupport", if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) extChars.isPostviewAvailable(ext) else "API<34")
                     extArr.put(extObj)
                 }
@@ -701,7 +709,7 @@ class CameraProbeEngine(
         val vendorKeys = JSONArray()
         val allKeysDump = JSONObject()
         try {
-            chars.keys.forEach { key ->
+            chars.keys.orEmpty().forEach { key ->
                 val isStandard = key.name.startsWith("android.")
                 if (!isStandard) vendorKeys.put(key.name)
                 try {
@@ -716,12 +724,13 @@ class CameraProbeEngine(
         obj.put("vendorCharacteristicKeys", vendorKeys)
         obj.put("allCharacteristicsDump", allKeysDump)
 
-        // Available request/result/session keys (lists vendor runtime tags!)
-        obj.put("vendorRequestKeys", JSONArray(chars.availableCaptureRequestKeys.map { it.name }.filter { !it.startsWith("android.") }))
-        obj.put("vendorResultKeys", JSONArray(chars.availableCaptureResultKeys.map { it.name }.filter { !it.startsWith("android.") }))
-        obj.put("vendorSessionKeys", JSONArray(chars.availableSessionKeys.map { it.name }.filter { !it.startsWith("android.") }))
+        // Available request/result/session keys (lists vendor runtime tags!) — null-safe for Android 17 / aux IDs
+        obj.put("vendorRequestKeys", JSONArray(runCatching { chars.availableCaptureRequestKeys.orEmpty().mapNotNull { it?.name }.filter { !it.startsWith("android.") } }.getOrDefault(emptyList())))
+        obj.put("vendorResultKeys", JSONArray(runCatching { chars.availableCaptureResultKeys.orEmpty().mapNotNull { it?.name }.filter { !it.startsWith("android.") } }.getOrDefault(emptyList())))
+        obj.put("vendorSessionKeys", JSONArray(runCatching { chars.availableSessionKeys.orEmpty().mapNotNull { it?.name }.filter { !it.startsWith("android.") } }.getOrDefault(emptyList())))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            obj.put("availablePhysicalRequestKeysCount", chars.availablePhysicalCameraRequestKeys.size)
+            val physKeys = runCatching { chars.availablePhysicalCameraRequestKeys }.getOrNull()
+            obj.put("availablePhysicalRequestKeysCount", physKeys?.size ?: -1)
         }
 
         return obj

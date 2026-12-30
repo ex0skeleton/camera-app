@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_obsidian"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
 
     <!-- Header -->
     <LinearLayout
@@ -13,8 +17,17 @@
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingTop="8dp"
+        android:paddingTop="4dp"
         android:paddingBottom="12dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="CamWiz Logo"
+            android:scaleType="centerCrop"
+            android:src="@mipmap/ic_launcher"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -25,22 +38,20 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:letterSpacing="0.12"
-                android:text="TRUECOLOR // PROBE"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.04"
+                android:text="CamWiz"
                 android:textColor="@color/text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/tvDeviceHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
                 android:fontFamily="monospace"
-                android:text="Phase 0 · Camera2 Hardware Diagnostics"
+                android:text="Phase 0 · Camera2 Diagnostics"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <TextView
@@ -57,19 +68,28 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Primary Run Button -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnRunProbe"
+    <!-- Primary Run Button with Soothing Instagram-Inspired Gradient -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:fontFamily="monospace"
-        android:letterSpacing="0.08"
-        android:text="RUN FULL PROBE + LIVE TESTS"
-        android:textColor="@color/text_primary"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/accent_red"
-        app:cornerRadius="12dp" />
+        android:background="@drawable/bg_camwiz_gradient">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRunProbe"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="monospace"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:letterSpacing="0.06"
+            android:text="RUN FULL PROBE + LIVE TESTS"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:rippleColor="#44FFFFFF" />
+    </FrameLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progressBar"
@@ -78,7 +98,7 @@
         android:layout_marginTop="8dp"
         android:indeterminate="true"
         android:visibility="invisible"
-        app:indicatorColor="@color/accent_red"
+        app:indicatorColor="@color/accent_coral"
         app:trackColor="@color/surface_elevated" />
 
     <!-- Summary Card -->
@@ -86,7 +106,7 @@
         android:id="@+id/cardSummary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         app:cardBackgroundColor="@color/surface_card"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
@@ -98,127 +118,182 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
-            android:lineSpacingMultiplier="1.25"
-            android:padding="12dp"
-            android:text="Tap RUN FULL PROBE to inspect:\n• All camera IDs (incl. hidden aux 0..20)\n• Hardware levels (LIMITED / FULL / LEVEL_3)\n• RAW_SENSOR / RAW10 / 10-bit / P010 / HEIC\n• Concurrent Rear+Front &amp; hot-swap latency\n• Live ISP-off (NR/Edge/CCM/Tonemap) acceptance\n• Vendor tags, Extensions &amp; MediaCodec limits"
+            android:lineSpacingMultiplier="1.2"
+            android:padding="10dp"
+            android:text="Tap RUN FULL PROBE to inspect:\n• All camera IDs (incl. hidden aux 0..24)\n• Hardware levels, RAW_SENSOR, P010 &amp; HEIC\n• Concurrent Rear+Front &amp; hot-swap latency\n• Live ISP-off (NR/Edge/CCM/Tonemap) &amp; codecs"
             android:textColor="@color/text_primary"
-            android:textSize="11.5sp" />
+            android:textIsSelectable="true"
+            android:textSize="10.5sp" />
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Export Buttons Row 1 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="8dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDownloadJson"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="42dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:enabled="false"
             android:fontFamily="monospace"
             android:text="SAVE JSON"
-            android:textColor="@color/text_primary"
-            android:textSize="11.5sp"
+            android:textColor="@color/btn_outline_text"
+            android:textSize="11sp"
             app:cornerRadius="10dp"
-            app:strokeColor="@color/border_subtle" />
+            app:strokeColor="@color/btn_outline_stroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDownloadTxt"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="42dp"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:enabled="false"
             android:fontFamily="monospace"
             android:text="SAVE TXT"
-            android:textColor="@color/text_primary"
-            android:textSize="11.5sp"
+            android:textColor="@color/btn_outline_text"
+            android:textSize="11sp"
             app:cornerRadius="10dp"
-            app:strokeColor="@color/border_subtle" />
+            app:strokeColor="@color/btn_outline_stroke" />
     </LinearLayout>
 
     <!-- Export Buttons Row 2 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnShare"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="42dp"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:enabled="false"
             android:fontFamily="monospace"
             android:text="SHARE JSON"
-            android:textColor="@color/text_primary"
-            android:textSize="11.5sp"
+            android:textColor="@color/btn_outline_text"
+            android:textSize="11sp"
             app:cornerRadius="10dp"
-            app:strokeColor="@color/border_subtle" />
+            app:strokeColor="@color/btn_outline_stroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCopy"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="42dp"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:enabled="false"
             android:fontFamily="monospace"
             android:text="COPY TXT"
-            android:textColor="@color/text_primary"
-            android:textSize="11.5sp"
+            android:textColor="@color/btn_outline_text"
+            android:textSize="11sp"
             app:cornerRadius="10dp"
-            app:strokeColor="@color/border_subtle" />
+            app:strokeColor="@color/btn_outline_stroke" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/tvExportHint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:fontFamily="monospace"
-        android:text="Exports save directly to Downloads/ (no storage permission needed)."
+        android:text="Exports save directly to Downloads/ (even on partial errors)."
         android:textColor="@color/text_secondary"
-        android:textSize="10.5sp" />
+        android:textSize="10sp" />
 
-    <!-- Live Console -->
+    <!-- Log Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.08"
+            android:text="CONSOLE LOG (scroll &amp; long-press to select)"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/btnCopyLogQuick"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:text="COPY"
+            android:textColor="@color/text_primary"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnScrollBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:text="↓ END"
+            android:textColor="@color/accent_coral"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Scrollable & Selectable Console -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="2dp"
         android:layout_weight="1"
-        app:cardBackgroundColor="#070709"
+        app:cardBackgroundColor="#08070C"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
         app:strokeColor="@color/border_subtle"
         app:strokeWidth="1dp">
 
-        <ScrollView
+        <androidx.core.widget.NestedScrollView
             android:id="@+id/scrollLog"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fillViewport="true">
+            android:fadeScrollbars="false"
+            android:fillViewport="true"
+            android:overScrollMode="always"
+            android:scrollbarSize="4dp"
+            android:scrollbars="vertical">
 
             <TextView
                 android:id="@+id/tvLog"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="monospace"
-                android:padding="10dp"
-                android:textColor="#C8C8D4"
+                android:lineSpacingMultiplier="1.15"
+                android:padding="12dp"
+                android:textColor="#D6D1E8"
                 android:textIsSelectable="true"
                 android:textSize="10.5sp" />
-        </ScrollView>
+        </androidx.core.widget.NestedScrollView>
     </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag name (e.g. v0.1.0-probe)'
+        description: 'Release tag name (e.g. v0.1.1-probe)'
         required: true
-        default: 'v0.1.0-probe'
+        default: 'v0.1.1-probe'
 
 permissions:
   contents: write
@@ -43,7 +43,7 @@ jobs:
           VERSION="${TAG#v}"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "apk_name=TrueColorProbe-${TAG}-debug.apk" >> "$GITHUB_OUTPUT"
+          echo "apk_name=CamWiz-${TAG}-debug.apk" >> "$GITHUB_OUTPUT"
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
@@ -63,8 +63,8 @@ jobs:
             gh release upload "$TAG" "$APK" --clobber
           else
             gh release create "$TAG" "$APK" \
-              --title "TrueColor Probe ${TAG}" \
-              --notes "Automated build for Nothing Phone (3a) Camera2 probe (${TAG}). Download the APK below and tap **RUN FULL PROBE + LIVE TESTS**."
+              --title "CamWiz ${TAG}" \
+              --notes "CamWiz Phase 0 Camera2 hardware capability probe APK for **Nothing Phone (3a)** (${TAG}). Download the APK below and tap **RUN FULL PROBE + LIVE TESTS**."
           fi
 
       - name: Publish APK package to GitHub Packages (Maven)
