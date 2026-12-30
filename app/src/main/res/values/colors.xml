@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_obsidian">#0B0B0D</color>
+    <color name="surface_card">#151519</color>
+    <color name="surface_elevated">#1E1E24</color>
+    <color name="border_subtle">#2A2A34</color>
+    <color name="text_primary">#F4F4F6</color>
+    <color name="text_secondary">#9898A6</color>
+    <color name="accent_red">#D71921</color>
+    <color name="status_ok">#34D399</color>
+    <color name="status_warn">#FBBF24</color>
+    <color name="status_fail">#F87171</color>
+</resources>

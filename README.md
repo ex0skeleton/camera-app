@@ -1,0 +1,36 @@
+# TrueColor Camera — Nothing Phone (3a)
+
+Custom Android camera app focused on **color accuracy**, **zero forced AI processing**, **user-controlled post-processing**, and **mid-recording Rear ↔ Front camera swapping** (1080p matched canvas).
+
+## Current Phase: Phase 0 — Camera2 Hardware Probe
+
+Before building the full camera engine, install **TrueColor Probe** on your Nothing Phone (3a) to capture every hardware capability, hidden auxiliary lens ID, RAW/DNG support, ISP-bypass behavior, concurrent dual-camera support, hot-swap latency, and hardware encoder limit on your exact firmware.
+
+### What the Probe Checks
+- **Device / Display / Thermal / Props:** SoC, Android version, HDR/Wide-Color display info, battery temp, thermal status, and Qualcomm/Nothing camera system properties (`vendor.camera.aux.packagelist`, etc.).
+- **Camera Discovery:** Standard `cameraIdList`, probed hidden/aux IDs (`0..24`), logical multi-camera `physicalCameraIds`, and `concurrentCameraIds`.
+- **Static `CameraCharacteristics`:** Hardware level (`LIMITED` / `FULL` / `LEVEL_3`), capabilities, sensor dimensions, CFA, black/white levels, color matrices (`ColorTransform1/2`, `ForwardMatrix1/2`, `CalibrationTransform1/2`), OIS/EIS, zoom ratio, 10-bit dynamic range/color profiles, `StreamConfigurationMap`, high-speed video, `CameraExtensionCharacteristics`, and **all vendor-specific keys**.
+- **Live Open & Bypass Tests:**
+  - Opens every accessible camera ID sequentially and grabs a live auto `CaptureResult` snapshot.
+  - Tests whether `NOISE_REDUCTION_MODE_OFF`, `EDGE_MODE_OFF`, manual `COLOR_CORRECTION_MODE_TRANSFORM_MATRIX`, and linear `TONEMAP_MODE_CONTRAST_CURVE` are actually honored.
+  - Tests live `RAW_SENSOR` capture and `DngCreator` readiness.
+  - Measures real-world **Rear → Front hot-swap latency (ms)**.
+  - Tests **concurrent dual-camera open (Rear + Front 1080p)**.
+- **MediaCodec & Audio:** Hardware AVC/HEVC/AV1 encoders (incl. HEVC Main10 10-bit), bitrate ranges, FPS at 1080p/4K, `EncoderProfiles`/`CamcorderProfile`, input mics, and `UNPROCESSED` audio support.
+- **Crash Logging:** Captures uncaught exceptions into `last_crash.txt` and attaches them to the next exported report.
+
+### How to Run on Your Phone
+1. Download the APK (`app-debug.apk`) from the repo / releases and install it (allow "Install unknown apps" if prompted).
+2. Open **TrueColor Probe** and tap **RUN FULL PROBE + LIVE TESTS**.
+3. Grant **Camera** and **Microphone** permissions when asked.
+4. Wait ~5–15 seconds for all live tests to finish.
+5. Tap **SAVE JSON** (saves to `Downloads/Nothing3a_CameraProbe_<timestamp>.json`) or **SHARE JSON**.
+6. Send back the `.json` file (and optionally `.txt`) to lock in the exact Phase 1+ design.
+
+## Build From Source
+```bash
+./gradlew assembleDebug
+# Output: app/build/outputs/apk/debug/app-debug.apk
+```
+
+See [docs/architecture_plan.md](docs/architecture_plan.md) for the full multi-phase architecture.
