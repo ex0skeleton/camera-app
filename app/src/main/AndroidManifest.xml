@@ -17,7 +17,7 @@
         android:theme="@style/Theme.CamWiz">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.CameraActivity"
             android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>
@@ -25,6 +25,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ProbeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
