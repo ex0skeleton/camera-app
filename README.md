@@ -4,51 +4,40 @@
 
 # CamWiz — Nothing Phone (3a)
 
-Color-accurate Android camera app with **zero forced AI processing**, **user-controlled post-processing**, and **mid-recording Rear ↔ Front camera swapping** (1080p matched canvas).
+Color-accurate Android camera app with **zero forced AI processing**, **user-controlled post-processing**, and **zero-gap Rear ↔ Front camera swapping** (1080p matched canvas).
 
 <p>
-  <a href="https://github.com/ex0skeleton/camera-app/raw/main/releases/CamWiz-v0.1.1-probe-debug.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD%20APK-v0.1.1--probe-A93C82?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest CamWiz APK" />
+  <a href="https://github.com/ex0skeleton/camera-app/raw/main/releases/CamWiz-v0.1.2-probe-debug.apk">
+    <img src="https://img.shields.io/badge/DOWNLOAD%20APK-v0.1.2--probe-DC3A4B?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest CamWiz APK" />
   </a>
   <a href="https://github.com/ex0skeleton/camera-app/releases">
-    <img src="https://img.shields.io/github/downloads/ex0skeleton/camera-app/total?style=for-the-badge&color=171422&label=Release%20Downloads&logo=github" alt="Release Downloads" />
+    <img src="https://img.shields.io/github/downloads/ex0skeleton/camera-app/total?style=for-the-badge&color=121212&label=Release%20Downloads&logo=github" alt="Release Downloads" />
   </a>
   <a href="https://github.com/ex0skeleton/camera-app/actions">
-    <img src="https://img.shields.io/github/actions/workflow/status/ex0skeleton/camera-app/release.yml?style=for-the-badge&color=171422&label=Release%20CI" alt="Release CI Status" />
+    <img src="https://img.shields.io/github/actions/workflow/status/ex0skeleton/camera-app/release.yml?style=for-the-badge&color=121212&label=Release%20CI" alt="Release CI Status" />
   </a>
 </p>
 
-**[⬇️ Direct Download: CamWiz-v0.1.1-probe-debug.apk](https://github.com/ex0skeleton/camera-app/raw/main/releases/CamWiz-v0.1.1-probe-debug.apk)** · [GitHub Releases](https://github.com/ex0skeleton/camera-app/releases) · [GitHub Packages](https://github.com/ex0skeleton/camera-app/packages)
+**[⬇️ Direct Download: CamWiz-v0.1.2-probe-debug.apk](https://github.com/ex0skeleton/camera-app/raw/main/releases/CamWiz-v0.1.2-probe-debug.apk)** · [GitHub Releases](https://github.com/ex0skeleton/camera-app/releases) · [GitHub Packages](https://github.com/ex0skeleton/camera-app/packages)
 
 </div>
 
 ---
 
-## Current Phase: Phase 0 — CamWiz Hardware Probe (`v0.1.1-probe`)
+## Phase 0 Complete — Verified on Nothing Phone (3a) (`A059 / Android 17`)
 
-### What's Fixed in `v0.1.1-probe`
-- Rebranded to **CamWiz** (`com.camwiz.probe`) with a soothing purple-berry-coral gradient theme & cartoonish white camera icon.
-- **Fixed Android 17 (SDK 37) crash:** null-guarded `availablePhysicalCameraRequestKeys` and all Camera2 key/extension list getters, plus per-camera error isolation.
-- **Fixed top status-bar overlap:** added edge-to-edge `WindowInsets` padding (system bars + display cutout).
-- **Fixed console scrolling & text selection:** switched to `NestedScrollView` with visible scrollbar, smart auto-scroll (stops fighting when you scroll up), and clean long-press selection + quick `COPY` / `↓ END` bar.
-- **Exports always work:** `SAVE JSON`, `SAVE TXT`, `SHARE JSON`, and `COPY TXT` now also export a valid fallback debug report even if an unexpected error occurs.
+**Result: `26 passed · 0 warnings · 0 errors`** — Full report in [docs/phone3a_probe_findings.md](docs/phone3a_probe_findings.md).
 
-### How to Install & Run on Your Phone
-1. Tap **[Download CamWiz-v0.1.1-probe-debug.apk](https://github.com/ex0skeleton/camera-app/raw/main/releases/CamWiz-v0.1.1-probe-debug.apk)** above and install it *(you can uninstall the old `TrueColor Probe` app first)*.
-2. Open **CamWiz** and tap **RUN FULL PROBE + LIVE TESTS**.
-3. Grant **Camera** and **Microphone** permissions when prompted.
-4. Wait ~5–15 seconds for all live tests to finish.
-5. Tap **SAVE JSON** (saves to `Downloads/CamWiz_CameraProbe_<timestamp>.json`) or **SHARE JSON**, and send back the `.json` file!
+- **All 5 camera IDs are `LEVEL_3`:** `0` (Main), `1` (Front), `2` (Hidden UW 0.6×), `3` (Hidden Tele 2×), `4` (Hidden Logical 0.6–10×).
+- **100% ISP-Bypass Confirmed** on all 5 IDs (`NR=OFF`, `Edge=OFF`, manual `CCM`, linear `Tonemap`).
+- **Live `RAW_SENSOR` + `DngCreator`** confirmed on all 5 IDs.
+- **Zero-Gap Concurrent Rear + Front (`0 + 1` at `1080p`)** confirmed live! (Hot-swap fallback: `382 ms`.)
+- **HEVC Main10 / HDR10 / HDR10+** up to `100 Mbps`, `1080p@120fps` & `4K@30fps`.
+- **`UNPROCESSED` 48 kHz stereo audio** supported.
 
-## Early Findings From Nothing Phone (3a) (`A059 / Asteroids`, Android 17)
-- Standard `cameraIdList`: `[0, 1]`
-- Hidden/Aux camera IDs **accessible**: `[2, 3, 4]`
-- Concurrent Rear + Front **declared**: `[["1"], ["0", "1"]]`
-
-## GitHub Packages (Maven Artifact)
-Each release tag (`v*`) publishes the built APK as a Maven package to GitHub Packages via GitHub Actions:
-- **Coordinates:** `com.camwiz:camwiz-probe:<version>@apk`
-- **Repository:** `https://maven.pkg.github.com/ex0skeleton/camera-app`
+## What Changed in `v0.1.2-probe`
+- Warmer, richer **reddish gradient CamWiz logo** (keeping the playful white cartoonish camera icon).
+- **Strictly monochrome Black / White / Grey in-app UI** (zero chromatic color inside the app).
 
 ## Build From Source
 ```bash

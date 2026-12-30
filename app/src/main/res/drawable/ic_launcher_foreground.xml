@@ -6,7 +6,7 @@
 
     <!-- Soft translucent drop shadow under camera body for cartoonish depth -->
     <path
-        android:fillColor="#30321240"
+        android:fillColor="#33380E1E"
         android:pathData="M34,42 L74,42 Q84,42 84,52 L84,71 Q84,81 74,81 L34,81 Q24,81 24,71 L24,52 Q24,42 34,42 Z" />
 
     <!-- Cute chunky rounded shutter button on top-left -->
@@ -24,9 +24,9 @@
         android:fillColor="#FFFFFF"
         android:pathData="M34,37 L74,37 Q84,37 84,47 L84,68 Q84,78 74,78 L34,78 Q24,78 24,68 L24,47 Q24,37 34,37 Z" />
 
-    <!-- Playful outer lens ring recess (soft plum) -->
+    <!-- Outer lens ring recess (warm berry-crimson matching redder gradient) -->
     <path
-        android:fillColor="#8B3A7D"
+        android:fillColor="#9A2F58"
         android:pathData="M54,42 A15.5,15.5 0,1 1,53.99 42 Z" />
 
     <!-- Crisp white inner lens ring -->
@@ -34,9 +34,9 @@
         android:fillColor="#FFFFFF"
         android:pathData="M54,45.5 A12,12 0,1 1,53.99 45.5 Z" />
 
-    <!-- Deep soothing plum-violet lens glass -->
+    <!-- Deep soothing wine-plum lens glass -->
     <path
-        android:fillColor="#5B2E78"
+        android:fillColor="#622347"
         android:pathData="M54,48 A9.5,9.5 0,1 1,53.99 48 Z" />
 
     <!-- Playful cartoon lens glossy highlights -->
@@ -49,7 +49,7 @@
 
     <!-- Cute round flash dot on upper-right -->
     <path
-        android:fillColor="#D85B73"
+        android:fillColor="#E24A56"
         android:pathData="M73,44.2 A3.2,3.2 0,1 1,72.99 44.2 Z" />
 
     <!-- Tiny subtle white glint inside flash -->
@@ -57,7 +57,7 @@
         android:fillColor="#FFFFFF"
         android:pathData="M72.1,45.6 A1.1,1.1 0,1 1,72.09 45.6 Z" />
 
-    <!-- Little 4-point "Wiz" sparkle above camera right -->
+    <!-- Little 4-point "Wiz" sparkles -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M78,24 L79.3,27.7 L83,29 L79.3,30.3 L78,34 L76.7,30.3 L73,29 L76.7,27.7 Z" />

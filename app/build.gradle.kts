@@ -12,8 +12,8 @@ android {
         applicationId = "com.camwiz.probe"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.1-probe"
+        versionCode = 3
+        versionName = "0.1.2-probe"
     }
 
     buildTypes {
@@ -59,7 +59,7 @@ afterEvaluate {
             create<MavenPublication>("releaseApk") {
                 groupId = "com.camwiz"
                 artifactId = "camwiz-probe"
-                version = System.getenv("PUBLISH_VERSION") ?: android.defaultConfig.versionName ?: "0.1.1-probe"
+                version = System.getenv("PUBLISH_VERSION") ?: android.defaultConfig.versionName ?: "0.1.2-probe"
 
                 artifact(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk")) {
                     builtBy(tasks.named("assembleDebug"))

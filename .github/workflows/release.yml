@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag name (e.g. v0.1.1-probe)'
         required: true
-        default: 'v0.1.1-probe'
+        default: 'v0.1.2-probe'
 
 permissions:
   contents: write

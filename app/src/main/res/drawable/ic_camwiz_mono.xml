@@ -1,0 +1,62 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="42dp"
+    android:height="42dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dark grey rounded square backdrop (strictly monochrome inside app UI) -->
+    <path
+        android:fillColor="#1E1E1E"
+        android:pathData="M20,0 L88,0 Q108,0 108,20 L108,88 Q108,108 88,108 L20,108 Q0,108 0,88 L0,20 Q0,0 20,0 Z" />
+
+    <!-- Shutter button -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,34 L41,34 Q43.5,34 43.5,36.5 L43.5,39 L31.5,39 L31.5,36.5 Q31.5,34 34,34 Z" />
+
+    <!-- Viewfinder hump -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,30 L63,30 Q67,30 69,34 L71,39 L37,39 L39,34 Q41,30 45,30 Z" />
+
+    <!-- Camera body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,37 L74,37 Q84,37 84,47 L84,68 Q84,78 74,78 L34,78 Q24,78 24,68 L24,47 Q24,37 34,37 Z" />
+
+    <!-- Outer lens recess -->
+    <path
+        android:fillColor="#262626"
+        android:pathData="M54,42 A15.5,15.5 0,1 1,53.99 42 Z" />
+
+    <!-- Inner white lens ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,45.5 A12,12 0,1 1,53.99 45.5 Z" />
+
+    <!-- Lens glass -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M54,48 A9.5,9.5 0,1 1,53.99 48 Z" />
+
+    <!-- Glossy highlights -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50.2,52.2 A3.2,3.2 0,1 1,50.19 52.2 Z" />
+    <path
+        android:fillColor="#BFFFFFFF"
+        android:pathData="M58.4,60.6 A1.6,1.6 0,1 1,58.39 60.6 Z" />
+
+    <!-- Flash dot -->
+    <path
+        android:fillColor="#737373"
+        android:pathData="M73,44.2 A3.2,3.2 0,1 1,72.99 44.2 Z" />
+
+    <!-- Sparkles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,24 L79.3,27.7 L83,29 L79.3,30.3 L78,34 L76.7,30.3 L73,29 L76.7,27.7 Z" />
+    <path
+        android:fillColor="#D9FFFFFF"
+        android:pathData="M29,26 L29.8,28.2 L32,29 L29.8,29.8 L29,32 L28.2,29.8 L26,29 L28.2,28.2 Z" />
+</vector>

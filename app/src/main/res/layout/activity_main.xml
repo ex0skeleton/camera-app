@@ -26,7 +26,7 @@
             android:layout_marginEnd="12dp"
             android:contentDescription="CamWiz Logo"
             android:scaleType="centerCrop"
-            android:src="@mipmap/ic_launcher"
+            android:src="@drawable/ic_camwiz_mono"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Medium" />
 
         <LinearLayout
@@ -84,11 +84,11 @@
             android:insetBottom="0dp"
             android:letterSpacing="0.06"
             android:text="RUN FULL PROBE + LIVE TESTS"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/button_primary_text"
             android:textSize="13sp"
             android:textStyle="bold"
             app:cornerRadius="14dp"
-            app:rippleColor="#44FFFFFF" />
+            app:rippleColor="#33000000" />
     </FrameLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -98,7 +98,7 @@
         android:layout_marginTop="8dp"
         android:indeterminate="true"
         android:visibility="invisible"
-        app:indicatorColor="@color/accent_coral"
+        app:indicatorColor="@color/text_primary"
         app:trackColor="@color/surface_elevated" />
 
     <!-- Summary Card -->
@@ -256,7 +256,7 @@
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
             android:text="↓ END"
-            android:textColor="@color/accent_coral"
+            android:textColor="@color/text_primary"
             android:textSize="10.5sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -267,7 +267,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="2dp"
         android:layout_weight="1"
-        app:cardBackgroundColor="#08070C"
+        app:cardBackgroundColor="#0A0A0A"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
         app:strokeColor="@color/border_subtle"
@@ -290,7 +290,7 @@
                 android:fontFamily="monospace"
                 android:lineSpacingMultiplier="1.15"
                 android:padding="12dp"
-                android:textColor="#D6D1E8"
+                android:textColor="@color/text_log"
                 android:textIsSelectable="true"
                 android:textSize="10.5sp" />
         </androidx.core.widget.NestedScrollView>
