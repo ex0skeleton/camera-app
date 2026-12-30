@@ -1,0 +1,75 @@
+name: Build, Release & Publish Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v0.1.0-probe)'
+        required: true
+        default: 'v0.1.0-probe'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Determine release version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=TrueColorProbe-${TAG}-debug.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK asset
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "${{ steps.ver.outputs.apk_name }}"
+          ls -lh "${{ steps.ver.outputs.apk_name }}"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          APK="${{ steps.ver.outputs.apk_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "TrueColor Probe ${TAG}" \
+              --notes "Automated build for Nothing Phone (3a) Camera2 probe (${TAG}). Download the APK below and tap **RUN FULL PROBE + LIVE TESTS**."
+          fi
+
+      - name: Publish APK package to GitHub Packages (Maven)
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLISH_VERSION: ${{ steps.ver.outputs.version }}
+        run: ./gradlew :app:publishReleaseApkPublicationToGitHubPackagesRepository --no-daemon
