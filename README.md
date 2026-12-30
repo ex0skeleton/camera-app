@@ -5,7 +5,7 @@
 Custom Android camera app focused on **color accuracy**, **zero forced AI processing**, **user-controlled post-processing**, and **mid-recording Rear ↔ Front camera swapping** (1080p matched canvas).
 
 <p>
-  <a href="https://github.com/ex0skeleton/camera-app/releases/latest/download/TrueColorProbe-v0.1.0-debug.apk">
+  <a href="https://github.com/ex0skeleton/camera-app/releases/latest/download/TrueColorProbe-v0.1.0-probe-debug.apk">
     <img src="https://img.shields.io/badge/DOWNLOAD%20APK-v0.1.0--probe-D71921?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
   </a>
   <a href="https://github.com/ex0skeleton/camera-app/releases/latest">
@@ -16,7 +16,7 @@ Custom Android camera app focused on **color accuracy**, **zero forced AI proces
   </a>
 </p>
 
-**[⬇️ Direct Download: TrueColorProbe-v0.1.0-debug.apk](https://github.com/ex0skeleton/camera-app/releases/latest/download/TrueColorProbe-v0.1.0-debug.apk)** · [All Releases](https://github.com/ex0skeleton/camera-app/releases) · [GitHub Packages](https://github.com/ex0skeleton/camera-app/packages)
+**[⬇️ Direct Download: TrueColorProbe-v0.1.0-probe-debug.apk](https://github.com/ex0skeleton/camera-app/releases/latest/download/TrueColorProbe-v0.1.0-probe-debug.apk)** · [All Releases](https://github.com/ex0skeleton/camera-app/releases) · [GitHub Packages](https://github.com/ex0skeleton/camera-app/packages)
 
 </div>
 
@@ -40,7 +40,7 @@ Before building the full camera engine, install **TrueColor Probe** on your Noth
 - **Crash Logging:** Captures uncaught exceptions into `last_crash.txt` and attaches them to the next exported report.
 
 ### How to Install & Run on Your Phone
-1. Tap the **[Download APK](https://github.com/ex0skeleton/camera-app/releases/latest/download/TrueColorProbe-v0.1.0-debug.apk)** button above and install it (allow "Install unknown apps" if prompted).
+1. Tap the **[Download APK](https://github.com/ex0skeleton/camera-app/releases/latest/download/TrueColorProbe-v0.1.0-probe-debug.apk)** button above and install it (allow "Install unknown apps" if prompted).
 2. Open **TrueColor Probe** and tap **RUN FULL PROBE + LIVE TESTS**.
 3. Grant **Camera** and **Microphone** permissions when asked.
 4. Wait ~5–15 seconds for all live tests to finish.
